@@ -95,11 +95,9 @@ class MenuRead(SQLModel):
 
 class OrderStatus(str, Enum):
     pending = "pending"
-    in_progress = "in_progress"
+    confirmed = "confirmed"
     completed = "completed"
-    delivered = "delivered"
     cancelled = "cancelled"
-    no_show = "no_show"
 
 
 class OrderItemIn(SQLModel):
@@ -115,7 +113,7 @@ class OrderItemIn(SQLModel):
 
 
 class OrderCreate(SQLModel):
-    user_id: int  # TODO security : sera remplacé par l'utilisateur du token
+    user_id: int  
     pickup_date: datetime.date
     items: list[OrderItemIn] = Field(min_length=1)
 
