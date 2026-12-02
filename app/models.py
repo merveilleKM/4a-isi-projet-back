@@ -8,7 +8,7 @@ class User(SQLModel, table=True):
 
     id: Optional[int] = Field(default=None, primary_key=True)
     username: str = Field(unique=True, index=True)
-    password: str                       # contient le HASH, jamais le mot de passe en clair
+    password: str                       
     is_admin: bool = Field(default=False)
     is_blocked: bool = Field(default=False)
 
@@ -60,7 +60,6 @@ class OrderItem(SQLModel, table=True):
     product_id: Optional[int] = Field(default=None, foreign_key="products.id")
     menu_id: Optional[int] = Field(default=None, foreign_key="menus.id")
     quantity: int = Field(default=1)
-    unit_price: float          
 
 
 class ClosingDay(SQLModel, table=True):

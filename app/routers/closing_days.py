@@ -6,7 +6,6 @@ from sqlmodel import Session, select
 from app.database import get_session
 from app.models import ClosingDay
 from app.schemas import ClosingDayCreate, ClosingDayRead
-from app.security import get_current_admin
 
 router = APIRouter(prefix="/closing-days", tags=["closing-days"])
 
@@ -25,21 +24,10 @@ def list_closing_days(
     return session.exec(query).all()
 
 
-@router.get("/upcoming", response_model=list[ClosingDayRead], summary="Annonce des prochains jours fermés")
-def upcoming_closing_days(session: Session = Depends(get_session)):
-    query = (
-        select(ClosingDay)
-        .where(ClosingDay.date >= datetime.date.today())
-        .order_by(ClosingDay.date)
-    )
-    return session.exec(query).all()
-
-
 @router.post("/", response_model=ClosingDayRead, status_code=201, summary="Ajouter un jour fermé")
 def create_closing_day(
     data: ClosingDayCreate,
     session: Session = Depends(get_session),
-    admin=Depends(get_current_admin),  # TODO security
 ):
     existing = session.exec(select(ClosingDay).where(ClosingDay.date == data.date)).first()
     if existing:
@@ -55,7 +43,6 @@ def create_closing_day(
 def delete_closing_day(
     closing_day_id: int,
     session: Session = Depends(get_session),
-    admin=Depends(get_current_admin),  # TODO security
 ):
     closing_day = session.get(ClosingDay, closing_day_id)
     if closing_day is None:
